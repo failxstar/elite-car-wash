@@ -623,11 +623,26 @@
 
   filterBtns.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
 
-  // Quick-access rail buttons jump directly to filter & #services
+  // Quick-access rail buttons jump directly to filter & #services (or dedicated services.html on compact mobile)
   $$("[data-jump-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (window.innerWidth <= 760) {
+        window.location.href = "services.html";
+        return;
+      }
       applyFilter(btn.dataset.jumpFilter);
       scrollToTarget("#services");
+    });
+  });
+
+  // Hero "Explore Services" routes to services.html on mobile where home page is intentionally compact
+  document.querySelectorAll('a[href="#services"]').forEach((a) => {
+    if (a.closest(".mob-bar")) return;
+    a.addEventListener("click", (e) => {
+      if (window.innerWidth <= 760) {
+        e.preventDefault();
+        window.location.href = "services.html";
+      }
     });
   });
 

@@ -54,6 +54,7 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/ultimate.css">
   <link rel="stylesheet" href="assets/css/showstopper.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 
 <body>
@@ -211,6 +212,15 @@
       </div>
     </nav>
 
+    <!-- MOBILE-ONLY COMPACT 2x2 EXPLORE HUB (Eliminates long repetitive scroll on phones) -->
+    <section class="mob-shortcuts wrap" aria-label="Explore sections">
+      <a class="mshort" href="services.html"><i class="fa-solid fa-border-all" aria-hidden="true"></i><strong>All 9 Services</strong><span>Photos &amp; Details →</span></a>
+      <a class="mshort" href="packages.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><strong>Care Packages</strong><span>Compare By Car →</span></a>
+      <a class="mshort" href="gallery.html"><i class="fa-solid fa-circle-play" aria-hidden="true"></i><strong>Reels &amp; Photos</strong><span>Before / After →</span></a>
+      <a class="mshort" href="contact.html"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><strong>Visit &amp; Map</strong><span>Call / WhatsApp →</span></a>
+    </section>
+    <div class="swipe-hint" aria-hidden="true"><span>‹</span><span>Swipe left or right to switch pages</span><span>›</span></div>
+
     <!-- 2B. INSTAGRAM-STYLE VERTICAL STORY REELS STRIP -->
     <section class="reels-sec wrap" id="reels" aria-labelledby="reelsHeading">
       <div class="reels-head">
@@ -277,7 +287,7 @@
     </section>
 
     <!-- 3. UNIFIED FILTERABLE SERVICES HUB (Interactive Cards + Quick-View + Multi-Add Quote Bag) -->
-    <section class="hub-sec wrap" id="services" aria-labelledby="servicesHubHeading">
+    <section class="hub-sec wrap mob-trim" id="services" aria-labelledby="servicesHubHeading">
       <div class="hub-top">
         <div>
           <span class="lbl" data-i18n="hub.kicker">Tap any service for details or build a combo</span>
@@ -304,7 +314,7 @@
     </section>
 
     <!-- 4. COMPACT-TO-EXPANDABLE CARE PLANNER (ScrubaDub-inspired) -->
-    <section class="planner-band wrap" id="planner" aria-label="Interactive wash and grooming care planner">
+    <section class="planner-band wrap mob-trim" id="planner" aria-label="Interactive wash and grooming care planner">
       <div class="planner" id="carePlanner">
         <div class="planner-compact">
           <div class="planner-controls-inline">
@@ -388,7 +398,7 @@
     </section>
 
     <!-- 5. INTERACTIVE TOUCH-DRAG BEFORE / AFTER SLIDER -->
-    <section class="ba-sec wrap" id="compare" aria-labelledby="compareHeading">
+    <section class="ba-sec wrap mob-trim" id="compare" aria-labelledby="compareHeading">
       <div class="ba-grid">
         <div class="ba-copy">
           <span class="lbl" data-i18n="ba.kicker">Drag or swipe to compare stages</span>
@@ -417,7 +427,7 @@
     </section>
 
     <!-- 6. TRUSTED MARQUES MARQUEE -->
-    <section class="intro">
+    <section class="intro mob-trim">
       <div class="wrap">
         <span class="lbl" data-i18n="marq.kicker">Daily drivers to luxury marques in Trichy</span>
         <h2 class="disp" data-i18n-html="marq.title">Our care for every <span class="acc">car</span></h2>
@@ -449,7 +459,7 @@
     </section>
 
     <!-- 7. THREE-STAGE APPROACH (Horizontal Pinned on Desktop) -->
-    <section class="approach" id="approach">
+    <section class="approach mob-trim" id="approach">
       <div class="head wrap">
         <h2 class="disp" data-i18n-html="app.title">Foam<br>Deep Clean<br><span class="acc">Groom</span></h2>
         <span class="lbl" data-i18n="app.kicker">Three disciplined stages on every complete visit</span>
@@ -510,7 +520,7 @@
     </section>
 
     <!-- 9. THE ELITE DIFFERENCE + BENEFITS (ScrubaDub + Detailing Unlimited) -->
-    <section class="diff-sec wrap" id="difference">
+    <section class="diff-sec wrap mob-trim" id="difference">
       <div class="diff-head">
         <div>
           <span class="lbl" data-i18n="diff.kicker">Why drivers choose TVS Tollgate</span>
@@ -542,7 +552,7 @@
       </div>
     </section>
 
-    <section class="ben-sec wrap" aria-label="Benefits of professional car care">
+    <section class="ben-sec wrap mob-trim" aria-label="Benefits of professional car care">
       <span class="lbl" data-i18n="ben.kicker">Long-term value for your vehicle</span>
       <h2 class="disp" style="font-size:clamp(28px,4vw,52px);margin-top:12px;" data-i18n-html="ben.title">Built To <span class="acc">Protect</span></h2>
       <div class="ben-grid">
@@ -555,7 +565,7 @@
     </section>
 
     <!-- 10. SWIPEABLE STUDIO GALLERY (Mobile-first Touch Carousel) -->
-    <section class="gal-sec wrap" id="gallery" aria-labelledby="galleryHeading">
+    <section class="gal-sec wrap mob-trim" id="gallery" aria-labelledby="galleryHeading">
       <div class="gal-head">
         <div>
           <span class="lbl">Swipe to explore finishes · Tap any shot for details</span>
@@ -576,7 +586,7 @@
     </section>
 
     <!-- 11. GRIME ENDS HERE (Scroll Strike-Through) -->
-    <section class="ends" id="work">
+    <section class="ends mob-trim" id="work">
       <div class="ends-stage">
         <div class="lanes" aria-hidden="true"></div>
         <div class="ends-txt">
@@ -590,7 +600,7 @@
     </section>
 
     <!-- 12. DUAL FEATURE CARDS (Studio Finish + Trichy Dark Map SVG) -->
-    <section class="cards wrap" id="visit">
+    <section class="cards wrap mob-trim" id="visit">
       <a class="card" href="#packages">
         <figure class="ph">
           <img src="assets/img/hero-main.jpg" alt="Spotless black SUV inside the Elite Car Wash and Grooming bay" loading="lazy">
@@ -633,7 +643,7 @@
     </section>
 
     <!-- 13. CRIMSON VISIT FLOW BAND -->
-    <section class="fr">
+    <section class="fr mob-trim">
       <div class="wrap fr-in">
         <div>
           <span class="lbl" data-i18n="fr.kicker">Easy local booking</span>
@@ -656,7 +666,7 @@
     </section>
 
     <!-- 14. PACKAGES BY VEHICLE SIZE -->
-    <section class="stsec wrap" id="packages" aria-labelledby="packagesHeading">
+    <section class="stsec wrap mob-trim" id="packages" aria-labelledby="packagesHeading">
       <div class="sthead">
         <span class="lbl">Transparent scope · Request quote for your model</span>
         <h2 class="disp" id="packagesHeading" data-i18n-html="pkg.title">Care <span class="acc">Packages</span></h2>
@@ -777,7 +787,7 @@
     </section>
 
     <!-- 16. INTERACTIVE FAQ ACCORDION (Detailing Unlimited-inspired) -->
-    <section class="faq-sec wrap" id="faq" aria-labelledby="faqHeading">
+    <section class="faq-sec wrap mob-trim" id="faq" aria-labelledby="faqHeading">
       <div class="faq-grid">
         <div class="faq-intro">
           <span class="lbl">Quick answers before you visit</span>
@@ -1144,6 +1154,7 @@
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/showstopper.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
 </body>
 
 </html>
