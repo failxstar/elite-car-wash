@@ -1,0 +1,453 @@
+/* Elite Car Wash & Grooming — Brand Dark & Light Theme Tokens (from official shield logo) */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080d14;
+  --bg-2: #0f1723;
+  --bg-3: #152132;
+  --surface-elevated: #121c2a;
+  --line: #213044;
+  --line-strong: #314560;
+  --text: #f1f4f8;
+  --soft: #bcc6d4;
+  --mute: #8d9cb0;
+  --accent: #37b247;
+  --accent-hover: #2f9b3d;
+  --accent-text: #4ad05a;
+  --accent-soft: rgba(55, 178, 71, 0.14);
+  --accent-border: rgba(55, 178, 71, 0.48);
+  --on-accent: #ffffff;
+  --navy: #182943;
+  --gold: #f0b429;
+  --green-wa: #25d366;
+  --green-wa-dark: #1fb45a;
+  --danger: #ff7a70;
+  --header-bg: rgba(8, 13, 20, 0.88);
+  --header-border: rgba(241, 244, 248, 0.08);
+  --mob-bar-bg: rgba(8, 13, 20, 0.96);
+  --menu-inactive: #74849a;
+  --watermark: #131e2e;
+  --map-bg: #0f1723;
+  --map-block: #162235;
+  --map-minor: #24354e;
+  --map-major: #374e6f;
+  --map-label: #97a8bf;
+  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --form-bg: rgba(11, 18, 28, 0.86);
+  --hero-dim: radial-gradient(75% 65% at 50% 52%, rgba(8, 13, 20, 0.18) 0%, rgba(8, 13, 20, 0.68) 100%);
+  --hero-shade: linear-gradient(180deg, rgba(8, 13, 20, 0.9) 0%, rgba(8, 13, 20, 0.25) 30%, rgba(8, 13, 20, 0.22) 60%, rgba(8, 13, 20, 0.94) 100%);
+  --band-bg: #182943;
+  --band-text: #f1f4f8;
+  --band-soft: #d2dce9;
+  --band-border: rgba(241, 244, 248, 0.24);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fa;
+  --bg-2: #ffffff;
+  --bg-3: #e9eff6;
+  --surface-elevated: #ffffff;
+  --line: #d4dde8;
+  --line-strong: #b4c2d3;
+  --text: #0f1d30;
+  --soft: #3c4d63;
+  --mute: #5f7087;
+  --accent: #229233;
+  --accent-hover: #1b7829;
+  --accent-text: #146621;
+  --accent-soft: rgba(34, 146, 51, 0.1);
+  --accent-border: rgba(34, 146, 51, 0.45);
+  --on-accent: #ffffff;
+  --navy: #182943;
+  --gold: #c98a06;
+  --green-wa: #1fb45a;
+  --green-wa-dark: #169447;
+  --danger: #c62828;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --header-border: rgba(15, 29, 48, 0.1);
+  --mob-bar-bg: rgba(255, 255, 255, 0.97);
+  --menu-inactive: #3e516b;
+  --watermark: #e2e9f1;
+  --map-bg: #e7eef5;
+  --map-block: #d7e1ec;
+  --map-minor: #c2cedc;
+  --map-major: #90a4bc;
+  --map-label: #2c4059;
+  --card-shadow: 0 10px 26px rgba(15, 29, 48, 0.08);
+  --form-bg: rgba(255, 255, 255, 0.94);
+  --hero-dim: radial-gradient(75% 65% at 50% 52%, rgba(8, 13, 20, 0.15) 0%, rgba(8, 13, 20, 0.65) 100%);
+  --hero-shade: linear-gradient(180deg, rgba(8, 13, 20, 0.86) 0%, rgba(8, 13, 20, 0.2) 30%, rgba(8, 13, 20, 0.18) 60%, rgba(8, 13, 20, 0.92) 100%);
+  --band-bg: #182943;
+  --band-text: #f4f7fa;
+  --band-soft: #d2dce9;
+  --band-border: rgba(244, 247, 250, 0.26);
+}
+
+/* Global anti-cutout mobile safety (keep overflow-x: clip on body only so native scroll & sticky work cleanly) */
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+section[id],
+nav[id] {
+  scroll-margin-top: 84px;
+}
+
+main section:focus,
+nav[id]:focus {
+  outline: none;
+}
+
+.hdr {
+  width: 100%;
+  max-width: 100%;
+}
+
+.hdr .wrap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ends-stage,
+.marq,
+.quick-rail,
+.hub-filters,
+.gal-track {
+  max-width: 100%;
+}
+
+/* Language Toggle Pill (EN | தமிழ்) */
+.lang-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--mute);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.lang-btn:hover {
+  border-color: var(--accent);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lang-btn .lt-sep {
+  opacity: 0.4;
+}
+
+.lang-btn .is-active {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.lang-btn .lt-ta-full {
+  display: inline;
+}
+
+.lang-btn .lt-ta-short {
+  display: none;
+}
+
+/* Tamil script typography polish */
+[data-lang="ta"] body {
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", "Hanken Grotesk", sans-serif;
+  line-height: 1.68;
+}
+
+[data-lang="ta"] .disp {
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", "Archivo", sans-serif;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.24;
+  text-transform: none;
+}
+
+[data-lang="ta"] .lbl,
+[data-lang="ta"] .cta,
+[data-lang="ta"] .qpill,
+[data-lang="ta"] .ftab,
+[data-lang="ta"] .mob-bar a {
+  font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+[data-lang="ta"] .htxt h1 {
+  font-size: clamp(26px, 4vw, 58px);
+  line-height: 1.2;
+}
+
+/* Keep long Tamil words and giant headings safely inside 320px mobile viewports */
+main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.stsec .sthead h2 {
+  font-size: clamp(30px, 9vw, 136px);
+  overflow-wrap: break-word;
+}
+
+[data-lang="ta"] .stsec .sthead h2 {
+  font-size: clamp(24px, 7.6vw, 88px);
+  line-height: 1.26;
+  overflow-wrap: anywhere;
+}
+
+[data-lang="ta"] .ends .word {
+  font-size: clamp(38px, 12vw, 220px);
+  line-height: 1.14;
+  margin-bottom: 10px;
+}
+
+[data-lang="ta"] .ends .fin h2 {
+  font-size: clamp(28px, 7.8vw, 96px);
+  line-height: 1.22;
+}
+
+[data-lang="ta"] .fr h2,
+[data-lang="ta"] .final h2 {
+  font-size: clamp(30px, 8vw, 88px);
+  line-height: 1.22;
+}
+
+/* Theme Toggle Button (crisp Sun/Moon in header) */
+.theme-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  color: var(--text);
+  display: inline-grid;
+  place-items: center;
+  font-size: 14px;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.theme-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .theme-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-btn .icon-sun {
+  display: none;
+}
+
+/* Light mode image brand marquee inversion so white SVGs stay legible on white */
+[data-theme="light"] .marq img {
+  filter: invert(1) brightness(0.25);
+  opacity: 0.78;
+}
+
+[data-theme="light"] .hdr .left .header-cta {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Keep hero overlay text readable on light mode too (over dark studio photo) */
+.seq .htxt h1,
+.seq .htxt .hsub,
+.seq .stage-caption,
+.seq .hint,
+.seq .meter {
+  color: #f4f7fa;
+}
+
+.seq .cta.ghost {
+  background: rgba(8, 13, 20, 0.58);
+  border-color: rgba(244, 247, 250, 0.45);
+  color: #f4f7fa;
+}
+
+.seq .cta.ghost:hover {
+  background: #f4f7fa;
+  border-color: #f4f7fa;
+  color: #080d14;
+}
+
+.seq .status-pill {
+  background: rgba(8, 13, 20, 0.74);
+  border-color: rgba(244, 247, 250, 0.22);
+  color: #f4f7fa;
+}
+
+.seq .rating-pill {
+  background: rgba(55, 178, 71, 0.22);
+  border-color: rgba(55, 178, 71, 0.65);
+  color: #ffffff;
+}
+
+/* Light-mode form backdrop readability over dark rear car image */
+[data-theme="light"] .final > .ph::after {
+  background: linear-gradient(90deg, rgba(8, 13, 20, 0.88) 0%, rgba(8, 13, 20, 0.62) 50%, rgba(8, 13, 20, 0.78) 100%);
+}
+
+[data-theme="light"] .final .pre,
+[data-theme="light"] .final h2,
+[data-theme="light"] .final .contact a,
+[data-theme="light"] .final .hours-note {
+  color: #f4f7fa;
+}
+
+[data-theme="light"] .final .hours-note {
+  background: rgba(8, 13, 20, 0.76);
+  border-color: rgba(244, 247, 250, 0.28);
+}
+
+[data-theme="light"] .final form {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #0f1d30;
+}
+
+[data-theme="light"] .final .note {
+  color: #1c7c2a;
+}
+
+[data-theme="light"] .final .note.is-error {
+  color: #c62828;
+}
+
+[data-theme="light"] .ends .word {
+  color: #ced8e4;
+}
+
+/* Official Logo Lockup Styling */
+.brand-logo-wrap {
+  width: 40px;
+  height: 44px;
+  flex: 0 0 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #182943;
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.menu-logo-showcase {
+  border: 1px solid var(--line-strong);
+  background: #182943;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.menu-logo-showcase img {
+  max-height: 220px;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .hdr .wrap {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-inline: 12px !important;
+    gap: 8px !important;
+  }
+  .hdr .left,
+  .header-cta {
+    display: none !important;
+  }
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+  .brand-word {
+    min-width: 0;
+  }
+  .brand-word small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+  }
+  .hdr .right {
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+  .burger-label {
+    display: none !important;
+  }
+  .lang-btn {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+  .lang-btn .lt-ta-full {
+    display: none;
+  }
+  .lang-btn .lt-ta-short {
+    display: inline;
+  }
+  .theme-btn {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    font-size: 12.5px;
+  }
+  .brand-logo-wrap {
+    width: 32px;
+    height: 36px;
+    flex: 0 0 32px;
+  }
+  .burger span b {
+    width: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-word small {
+    display: none !important;
+  }
+  .brand-word strong {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+}

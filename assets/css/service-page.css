@@ -1,0 +1,443 @@
+/* Elite Car Wash & Grooming — Dedicated Service Detail Pages */
+
+.svc-page-hero {
+  padding-top: calc(96px + env(safe-area-inset-top, 0px));
+  padding-bottom: clamp(44px, 6vw, 76px);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 22px;
+}
+
+.crumb a:hover {
+  color: var(--accent-text);
+}
+
+.svc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: center;
+}
+
+.svc-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.sp-pill.is-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.svc-hero-copy h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 0.96;
+}
+
+.svc-hero-copy .lead {
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 52ch;
+  margin: 18px 0 24px;
+}
+
+.sp-metrics-head {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 8px;
+}
+
+.sp-times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.sp-times div {
+  background: var(--bg-2);
+  padding: 13px 14px;
+}
+
+.sp-times span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.sp-times strong {
+  display: block;
+  font-size: 15px;
+  margin-top: 4px;
+  color: var(--text);
+}
+
+.sp-times small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--soft);
+  line-height: 1.3;
+}
+
+.sp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.svc-hero-media {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line-strong);
+  background: var(--navy);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.svc-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .svc-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .svc-hero-media {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-times {
+    grid-template-columns: 1fr;
+  }
+  .sp-hero-actions .cta {
+    width: 100%;
+  }
+}
+
+/* Process steps */
+.sp-sec {
+  padding-block: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-sec.alt {
+  background: var(--bg-2);
+}
+
+.sp-sec h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  margin-top: 10px;
+}
+
+.sp-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.sp-step {
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 22px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.sp-sec.alt .sp-step {
+  background: var(--bg);
+}
+
+.sp-step .n {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent-text);
+}
+
+.sp-step h3 {
+  font-size: 20px;
+  line-height: 1.08;
+}
+
+.sp-step p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+@media (max-width: 1000px) {
+  .sp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Included & Ideal For 2-col */
+.sp-two {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.sp-checklist {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.sp-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.sp-checklist i {
+  color: var(--accent-text);
+  margin-top: 0.25em;
+}
+
+.sp-pair-box {
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.sp-pair-links {
+  display: grid;
+  gap: 8px;
+}
+
+.sp-pair-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.sp-pair-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+@media (max-width: 860px) {
+  .sp-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Booking strip on service page */
+.sp-book-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.sp-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-2);
+  box-shadow: var(--card-shadow);
+}
+
+.sp-form .f {
+  display: grid;
+  gap: 6px;
+}
+
+.sp-form .f.full {
+  grid-column: 1 / -1;
+}
+
+.sp-form label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.sp-form input,
+.sp-form select {
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  padding: 11px 12px;
+  border-radius: 0;
+  width: 100%;
+}
+
+.sp-form input:focus,
+.sp-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.sp-form .ff {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sp-form .note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent-text);
+  min-height: 1.2em;
+}
+
+.sp-form .note.is-error {
+  color: var(--danger);
+}
+
+@media (max-width: 860px) {
+  .sp-book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .sp-form {
+    grid-template-columns: 1fr;
+  }
+  .sp-form .ff .cta {
+    width: 100%;
+  }
+}
+
+/* Other services grid */
+.sp-other-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.sp-other-card {
+  display: grid;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.sp-other-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.sp-other-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.sp-other-card div {
+  padding: 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.sp-other-card span {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.sp-other-card strong {
+  font-family: var(--display);
+  font-stretch: 120%;
+  text-transform: uppercase;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+@media (max-width: 980px) {
+  .sp-other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .sp-other-grid {
+    grid-template-columns: 1fr;
+  }
+}
