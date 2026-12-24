@@ -55,6 +55,7 @@
   <link rel="stylesheet" href="assets/css/ultimate.css">
   <link rel="stylesheet" href="assets/css/showstopper.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/bmw-lights.css">
 </head>
 
 <body>
@@ -128,7 +129,122 @@
     <section class="seq" id="seq" aria-label="Elite Car Wash and Grooming hero">
       <div class="stage">
         <div class="stage-media" aria-hidden="true">
-          <img class="stage-img" id="heroMain" src="assets/img/hero-main.jpg" alt="" fetchpriority="high">
+          <!-- Animated BMW Welcome Light & Viral "Devil Eyes" Front-On Stage (replaces SUV) -->
+          <div class="bmw-stage" id="bmwStage" data-light-mode="devil">
+            <div class="bmw-overhead"></div>
+            <div class="bmw-mist"></div>
+            <div class="bmw-floor"></div>
+            <svg class="bmw-svg" id="heroMain" viewBox="0 0 1200 540" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated BMW Welcome Light and Devil Eyes headlights">
+              <defs>
+                <linearGradient id="bodyMetal" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1b2432"/>
+                  <stop offset="45%" stop-color="#0d121a"/>
+                  <stop offset="100%" stop-color="#05070b"/>
+                </linearGradient>
+                <linearGradient id="hoodSheen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2b384c" stop-opacity="0.72"/>
+                  <stop offset="50%" stop-color="#0e141e" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#253142" stop-opacity="0.72"/>
+                </linearGradient>
+                <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#223044" stop-opacity="0.88"/>
+                  <stop offset="65%" stop-color="#0b1018" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#05070b"/>
+                </linearGradient>
+                <radialGradient id="beamConeGrad" cx="50%" cy="0%" r="100%">
+                  <stop id="beamStop1" offset="0%" stop-color="#ff222e" stop-opacity="0.52"/>
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="glowTight" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="4.5" result="b1"/>
+                  <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glowWide" x="-120%" y="-120%" width="340%" height="340%">
+                  <feGaussianBlur stdDeviation="16" result="b2"/>
+                  <feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Wet floor twin light beam reflections -->
+              <polygon class="bmw-beam-cone" points="235,340 430,340 495,535 90,535"/>
+              <polygon class="bmw-beam-cone" points="770,340 965,340 1110,535 705,535"/>
+
+              <!-- Tires -->
+              <rect x="196" y="422" width="110" height="72" rx="14" fill="#06080c"/>
+              <rect x="894" y="422" width="110" height="72" rx="14" fill="#06080c"/>
+
+              <!-- Side mirrors -->
+              <path d="M292 222L232 208C222 206 214 214 218 224L228 242L292 238Z" fill="url(#bodyMetal)" stroke="#243142" stroke-width="1.2"/>
+              <path d="M908 222L968 208C978 206 986 214 982 224L972 242L908 238Z" fill="url(#bodyMetal)" stroke="#243142" stroke-width="1.2"/>
+
+              <!-- Cabin roof & windshield -->
+              <path d="M362 156C395 134 495 124 600 124C705 124 805 134 838 156L898 242H302L362 156Z" fill="url(#glassGrad)" stroke="#2c3b50" stroke-width="1.2"/>
+              <!-- Crisp studio light bar reflection across windshield -->
+              <path d="M388 158C460 144 540 142 600 142C660 142 740 144 812 158" stroke="#c8dcf2" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Wide sculpted hood & muscular fenders -->
+              <path d="M242 290C248 258 278 240 310 236H890C922 240 952 258 958 290L1002 356C1016 378 1018 418 1004 452L992 470H208L196 452C182 418 184 378 198 356L242 290Z" fill="url(#bodyMetal)" stroke="#222e3f" stroke-width="1.4"/>
+              <path d="M332 238H868L828 320C745 314 670 312 600 312C530 312 455 314 372 320L332 238Z" fill="url(#hoodSheen)"/>
+              <!-- Sculpted M hood power dome creases -->
+              <path d="M430 242L470 314" stroke="#475b75" stroke-opacity="0.45" stroke-width="1.5"/>
+              <path d="M770 242L730 314" stroke="#475b75" stroke-opacity="0.45" stroke-width="1.5"/>
+              <path d="M322 250L280 302" stroke="#3c4d66" stroke-opacity="0.4" stroke-width="1.2"/>
+              <path d="M878 250L920 302" stroke="#3c4d66" stroke-opacity="0.4" stroke-width="1.2"/>
+
+              <!-- Aggressive lower bumper air intakes & splitter -->
+              <path d="M246 404L394 398L422 448H238Z" fill="#04060a" stroke="#1f2a3a" stroke-width="1"/>
+              <path d="M954 404L806 398L778 448H962Z" fill="#04060a" stroke="#1f2a3a" stroke-width="1"/>
+              <path d="M456 410H744L732 452H468Z" fill="#04060a" stroke="#1d2736" stroke-width="1"/>
+              <path d="M214 468H986L974 478H226Z" fill="#182230"/>
+
+              <!-- Signature Twin Kidney Grille -->
+              <path d="M466 322C468 310 484 306 516 308L586 312C592 313 594 318 594 326L586 392C584 400 576 404 562 404H490C476 404 468 398 466 386Z" fill="#05070b" stroke="#263345" stroke-width="1.6"/>
+              <path d="M734 322C732 310 716 306 684 308L614 312C608 313 606 318 606 326L614 392C616 400 624 404 638 404H710C724 404 732 398 734 386Z" fill="#05070b" stroke="#263345" stroke-width="1.6"/>
+              <!-- Horizontal M slats inside grilles -->
+              <g stroke="#1b2534" stroke-width="2">
+                <line x1="474" y1="332" x2="588" y2="332"/><line x1="474" y1="348" x2="586" y2="348"/><line x1="476" y1="364" x2="584" y2="364"/><line x1="480" y1="380" x2="582" y2="380"/>
+                <line x1="612" y1="332" x2="726" y2="332"/><line x1="614" y1="348" x2="726" y2="348"/><line x1="616" y1="364" x2="724" y2="364"/><line x1="618" y1="380" x2="720" y2="380"/>
+              </g>
+
+              <!-- Illuminated Kidney Grille Contour (Welcome Light sweep!) -->
+              <path class="bmw-grille-glow" d="M466 322C468 310 484 306 516 308L586 312C592 313 594 318 594 326L586 392C584 400 576 404 562 404H490C476 404 468 398 466 386Z" stroke-width="2.4" filter="url(#glowTight)"/>
+              <path class="bmw-grille-glow" d="M734 322C732 310 716 306 684 308L614 312C608 313 606 318 606 326L614 392C616 400 624 404 638 404H710C724 404 732 398 734 386Z" stroke-width="2.4" filter="url(#glowTight)"/>
+
+              <!-- Headlight Dark Housings -->
+              <path d="M236 318L428 316L438 344C390 354 312 356 244 348Z" fill="#040609" stroke="#222e3e" stroke-width="1.2"/>
+              <path d="M964 318L772 316L762 344C810 354 888 356 956 348Z" fill="#040609" stroke="#222e3e" stroke-width="1.2"/>
+
+              <!-- Wide Optical Headlight Blooms -->
+              <ellipse class="bmw-bloom" cx="332" cy="336" rx="108" ry="30" filter="url(#glowWide)"/>
+              <ellipse class="bmw-bloom" cx="868" cy="336" rx="108" ry="30" filter="url(#glowWide)"/>
+
+              <!-- Left Dual Angular BMW "Welcome Light / Devil Eyes" Laser DRL Blades -->
+              <g filter="url(#glowTight)" stroke-linecap="round" stroke-linejoin="round">
+                <path class="bmw-drl" d="M250 328L286 344L332 343" stroke-width="6.5"/>
+                <path class="bmw-drl" d="M342 325L378 343L424 338" stroke-width="6.5"/>
+                <path class="bmw-drl-core" d="M250 328L286 344L332 343" stroke-width="2.4"/>
+                <path class="bmw-drl-core" d="M342 325L378 343L424 338" stroke-width="2.4"/>
+                <!-- Right Dual Angular Blades -->
+                <path class="bmw-drl" d="M950 328L914 344L868 343" stroke-width="6.5"/>
+                <path class="bmw-drl" d="M858 325L822 343L776 338" stroke-width="6.5"/>
+                <path class="bmw-drl-core" d="M950 328L914 344L868 343" stroke-width="2.4"/>
+                <path class="bmw-drl-core" d="M858 325L822 343L776 338" stroke-width="2.4"/>
+              </g>
+
+              <!-- Piercing "Devil Eyes" Iris / Projector Lenses -->
+              <g filter="url(#glowTight)">
+                <ellipse class="bmw-iris" cx="304" cy="331" rx="13" ry="7"/>
+                <ellipse class="bmw-iris" cx="390" cy="330" rx="13" ry="7"/>
+                <ellipse class="bmw-iris-core" cx="304" cy="331" rx="6" ry="3.2"/>
+                <ellipse class="bmw-iris-core" cx="390" cy="330" rx="6" ry="3.2"/>
+
+                <ellipse class="bmw-iris" cx="896" cy="331" rx="13" ry="7"/>
+                <ellipse class="bmw-iris" cx="810" cy="330" rx="13" ry="7"/>
+                <ellipse class="bmw-iris-core" cx="896" cy="331" rx="6" ry="3.2"/>
+                <ellipse class="bmw-iris-core" cx="810" cy="330" rx="6" ry="3.2"/>
+              </g>
+            </svg>
+          </div>
           <img class="stage-img is-foam" id="heroFoam" src="assets/img/hero-foam.jpg" alt="">
         </div>
         <div class="dim"></div>
@@ -143,6 +259,12 @@
         </div>
 
         <div class="htxt bot" id="hbot">
+          <div class="light-controls" role="group" aria-label="Headlight Welcome Animation mode">
+            <button class="lbtn" type="button" data-light-btn="devil" aria-pressed="true"><span class="ldot" aria-hidden="true"></span>Devil Eyes</button>
+            <button class="lbtn" type="button" data-light-btn="white" aria-pressed="false"><span class="ldot" aria-hidden="true"></span>Welcome Light</button>
+            <button class="lbtn" type="button" data-light-btn="emerald" aria-pressed="false"><span class="ldot" aria-hidden="true"></span>Elite Green</button>
+            <button class="lbtn is-replay" type="button" id="bmwReplayBtn" aria-label="Replay light animation">↻ Replay</button>
+          </div>
           <p class="hsub" data-i18n="hero.sub">Upholstery cleaning · Heavy foam wash · Grooming · 12/B NMK Colony, TVS Tollgate, Trichy</p>
           <div class="hero-actions">
             <a class="cta red" href="#services"><span data-i18n="hero.ctaExplore">Explore Services</span> <i aria-hidden="true">→</i></a>
@@ -251,13 +373,13 @@
       <div class="inspect-grid">
         <div>
           <div class="inspect-stage">
-            <img src="assets/img/hero-main.jpg" alt="Interactive studio car inspection view" loading="lazy">
-            <button class="zone-dot" type="button" data-zone="hood" aria-pressed="false" aria-label="Inspect Hood and Paint" style="left:36%;top:50%;">1</button>
-            <button class="zone-dot" type="button" data-zone="glass" aria-pressed="false" aria-label="Inspect Glass and Dashboard" style="left:45%;top:39%;">2</button>
-            <button class="zone-dot" type="button" data-zone="cabin" aria-pressed="true" aria-label="Inspect Cabin and Seats" style="left:58%;top:43%;">3</button>
-            <button class="zone-dot" type="button" data-zone="wheel" aria-pressed="false" aria-label="Inspect Alloys and Tyres" style="left:54%;top:68%;">4</button>
-            <button class="zone-dot" type="button" data-zone="engine" aria-pressed="false" aria-label="Inspect Engine Bay" style="left:29%;top:58%;">5</button>
-            <button class="zone-dot" type="button" data-zone="rear" aria-pressed="false" aria-label="Inspect Rear Gloss Seal" style="left:70%;top:49%;">6</button>
+            <img src="assets/img/hero-foam.jpg" alt="Interactive BMW sedan studio inspection view" loading="lazy">
+            <button class="zone-dot" type="button" data-zone="hood" aria-pressed="false" aria-label="Inspect Hood and Paint" style="left:32%;top:48%;">1</button>
+            <button class="zone-dot" type="button" data-zone="glass" aria-pressed="false" aria-label="Inspect Glass and Dashboard" style="left:50%;top:27%;">2</button>
+            <button class="zone-dot" type="button" data-zone="cabin" aria-pressed="true" aria-label="Inspect Cabin and Seats" style="left:66%;top:31%;">3</button>
+            <button class="zone-dot" type="button" data-zone="wheel" aria-pressed="false" aria-label="Inspect Alloys and Tyres" style="left:63%;top:72%;">4</button>
+            <button class="zone-dot" type="button" data-zone="engine" aria-pressed="false" aria-label="Inspect Engine Bay" style="left:16%;top:64%;">5</button>
+            <button class="zone-dot" type="button" data-zone="rear" aria-pressed="false" aria-label="Inspect Gloss Seal" style="left:82%;top:44%;">6</button>
           </div>
           <div class="zone-pills-mobile">
             <button class="dchip" type="button" data-zone="hood" aria-pressed="false">1 · Paint</button>
@@ -1155,6 +1277,7 @@
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/showstopper.js" defer></script>
   <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/bmw-lights.js" defer></script>
 </body>
 
 </html>

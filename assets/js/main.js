@@ -404,7 +404,7 @@
     const isDesktop = window.innerWidth > 760;
     if (seq && heroMain && heroFoam) {
       if (!isDesktop) {
-        heroMain.style.transform = "scale(1.02)";
+        heroMain.style.transform = "translateY(2%)";
         heroFoam.style.opacity = "0";
       } else {
         const r = seq.getBoundingClientRect();
@@ -413,11 +413,11 @@
         heroSmooth += reduceMotion ? target - heroSmooth : (target - heroSmooth) * 0.22;
         if (Math.abs(target - heroSmooth) < 0.0005) heroSmooth = target;
 
-        const scaleA = lerp(1.02, 1.1, heroSmooth);
+        const scaleA = lerp(1.0, 1.09, heroSmooth);
         const scaleB = lerp(1.1, 1.02, heroSmooth);
         const foamOpacity = reduceMotion ? 0 : clamp((heroSmooth - 0.14) / 0.5, 0, 1);
 
-        heroMain.style.transform = `scale(${scaleA.toFixed(4)})`;
+        heroMain.style.transform = `translateY(4%) scale(${scaleA.toFixed(4)})`;
         heroFoam.style.transform = `scale(${scaleB.toFixed(4)})`;
         heroFoam.style.opacity = foamOpacity.toFixed(3);
 

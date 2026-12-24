@@ -33,6 +33,7 @@
 .stage-img.is-foam {
   opacity: 0;
   object-position: 50% 48%;
+  z-index: 2;
 }
 
 /* ---------- RICH STAGE 02 SNOW FOAM OVERLAY ---------- */
@@ -223,6 +224,7 @@
 .stage .dim {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: radial-gradient(75% 65% at 50% 52%, rgba(7, 7, 7, 0.14) 0%, rgba(7, 7, 7, 0.62) 100%);
   pointer-events: none;
 }
@@ -230,6 +232,7 @@
 .stage .shade {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(
     180deg,
     rgba(7, 7, 7, 0.86) 0%,

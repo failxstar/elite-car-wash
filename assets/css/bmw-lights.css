@@ -1,0 +1,347 @@
+/* Elite Carwash & Grooming — BMW Welcome Light Animation & Viral "Devil Eyes" Hero Stage */
+
+.bmw-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(75% 58% at 50% 56%, #0c131d 0%, #05080d 62%, #020306 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  --beam-c1: #ff222e;
+  --beam-c2: #ff6b6b;
+  --beam-core: #fff0f0;
+  --beam-rgb: 255, 34, 46;
+  --grille-c: #ff2d38;
+}
+
+.bmw-stage[data-light-mode="white"] {
+  --beam-c1: #b8dcff;
+  --beam-c2: #eef6ff;
+  --beam-core: #ffffff;
+  --beam-rgb: 205, 232, 255;
+  --grille-c: #d9ecff;
+}
+
+.bmw-stage[data-light-mode="emerald"] {
+  --beam-c1: #37b247;
+  --beam-c2: #7cf78b;
+  --beam-core: #e9ffec;
+  --beam-rgb: 55, 178, 71;
+  --grille-c: #4ad05a;
+}
+
+/* Ambient studio mist & volumetric light bloom canvas */
+.bmw-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(46% 24% at 50% 62%, rgba(var(--beam-rgb), 0.14) 0%, transparent 72%),
+    radial-gradient(28% 18% at 28% 58%, rgba(var(--beam-rgb), 0.22) 0%, transparent 70%),
+    radial-gradient(28% 18% at 72% 58%, rgba(var(--beam-rgb), 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 18%, transparent 66%, rgba(var(--beam-rgb), 0.16) 100%);
+  opacity: 0;
+  transition: opacity 0.9s ease, background 0.5s ease;
+  pointer-events: none;
+}
+
+.bmw-stage.is-ignited .bmw-mist {
+  opacity: 1;
+  animation: mist-breathe 4.4s ease-in-out infinite 1.8s;
+}
+
+@keyframes mist-breathe {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* Subtle overhead linear studio light strip */
+.bmw-overhead {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(74vw, 820px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(235, 244, 255, 0.55) 25%, rgba(255, 255, 255, 0.9) 50%, rgba(235, 244, 255, 0.55) 75%, transparent);
+  box-shadow: 0 0 28px rgba(210, 230, 255, 0.45);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Wet epoxy floor reflection horizon */
+.bmw-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background:
+    radial-gradient(24% 62% at 32% 18%, rgba(var(--beam-rgb), 0.36) 0%, transparent 72%),
+    radial-gradient(24% 62% at 68% 18%, rgba(var(--beam-rgb), 0.36) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(18, 24, 34, 0.52) 0%, rgba(5, 8, 13, 0.94) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  opacity: 0.25;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.bmw-stage.is-ignited .bmw-floor {
+  opacity: 1;
+}
+
+/* Crisp SVG front-on BMW M-style car silhouette & headlights */
+.bmw-svg {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 1080px);
+  max-height: 76svh;
+  height: auto;
+  transform: translateY(4%);
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.9));
+  will-change: transform, opacity;
+}
+
+/* ---------- SEQUENTIAL WELCOME LIGHT & DEVIL EYES KEYFRAMES ---------- */
+.bmw-grille-glow {
+  stroke: var(--grille-c);
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  opacity: 0;
+  transition: stroke 0.4s ease;
+}
+
+.bmw-stage.is-animating .bmw-grille-glow,
+.bmw-stage.is-ignited .bmw-grille-glow {
+  animation: grille-sweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+@keyframes grille-sweep {
+  0% { stroke-dashoffset: 260; opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0.78; }
+}
+
+.bmw-drl {
+  stroke: var(--beam-c1);
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  opacity: 0;
+  transition: stroke 0.4s ease;
+}
+
+.bmw-drl-core {
+  stroke: var(--beam-core);
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  opacity: 0;
+  transition: stroke 0.4s ease;
+}
+
+.bmw-stage.is-animating .bmw-drl,
+.bmw-stage.is-ignited .bmw-drl {
+  animation: drl-ignite 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards,
+    drl-pulse 3.6s ease-in-out 1.8s infinite;
+}
+
+.bmw-stage.is-animating .bmw-drl-core,
+.bmw-stage.is-ignited .bmw-drl-core {
+  animation: drl-ignite 1s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards,
+    drl-pulse 3.6s ease-in-out 1.8s infinite;
+}
+
+@keyframes drl-ignite {
+  0% { stroke-dashoffset: 180; opacity: 0; }
+  18% { opacity: 1; }
+  45% { opacity: 0.65; }
+  70% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes drl-pulse {
+  0%, 100% { opacity: 0.86; }
+  50% { opacity: 1; }
+}
+
+/* Devil Eyes piercing iris / laser projector lenses */
+.bmw-iris {
+  fill: var(--beam-c1);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.4s ease;
+}
+
+.bmw-iris-core {
+  fill: var(--beam-core);
+  opacity: 0;
+  transition: fill 0.4s ease;
+}
+
+.bmw-stage.is-animating .bmw-iris,
+.bmw-stage.is-ignited .bmw-iris {
+  animation: iris-wake 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards,
+    iris-breath 3.2s ease-in-out 2s infinite;
+}
+
+.bmw-stage.is-animating .bmw-iris-core,
+.bmw-stage.is-ignited .bmw-iris-core {
+  animation: iris-wake 0.7s ease-out 1.15s forwards;
+}
+
+@keyframes iris-wake {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1.22); }
+  100% { opacity: 0.96; transform: scale(1); }
+}
+
+@keyframes iris-breath {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+
+/* Volumetric twin light flare blooms */
+.bmw-bloom {
+  fill: var(--beam-c1);
+  opacity: 0;
+  transition: fill 0.45s ease;
+}
+
+.bmw-stage.is-ignited .bmw-bloom {
+  animation: bloom-in 1.1s ease-out 1s forwards,
+    mist-breathe 3.6s ease-in-out 2.1s infinite;
+}
+
+@keyframes bloom-in {
+  from { opacity: 0; }
+  to { opacity: 0.56; }
+}
+
+/* Interactive floor beam streaks */
+.bmw-beam-cone {
+  fill: url(#beamConeGrad);
+  opacity: 0;
+}
+
+.bmw-stage.is-ignited .bmw-beam-cone {
+  animation: bloom-in 1.2s ease-out 1.15s forwards;
+}
+
+/* Interactive Light Mode Switcher Pills (Devil Eyes · Welcome White · Elite Green · Replay) */
+.light-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(8, 13, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin-top: 2px;
+}
+
+.lbtn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5d1e0;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.lbtn:hover {
+  color: #fff;
+}
+
+.lbtn:focus-visible {
+  outline: 2px solid #4ad05a;
+  outline-offset: 2px;
+}
+
+.lbtn .ldot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.lbtn[data-light-btn="devil"] .ldot { background: #ff2a36; box-shadow: 0 0 8px #ff2a36; }
+.lbtn[data-light-btn="white"] .ldot { background: #e8f4ff; box-shadow: 0 0 8px #b8dcff; }
+.lbtn[data-light-btn="emerald"] .ldot { background: #37b247; box-shadow: 0 0 8px #4ad05a; }
+
+.lbtn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.lbtn[data-light-btn="devil"][aria-pressed="true"] {
+  background: rgba(255, 34, 46, 0.26);
+  color: #ffd5d8;
+}
+
+.lbtn[data-light-btn="emerald"][aria-pressed="true"] {
+  background: rgba(55, 178, 71, 0.26);
+  color: #d6ffe0;
+}
+
+.lbtn.is-replay {
+  color: #e6edf5;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0 999px 999px 0;
+  padding-left: 12px;
+}
+
+/* Mobile polish */
+@media (max-width: 760px) {
+  .bmw-svg {
+    width: 108vw;
+    max-width: none;
+    transform: translateY(2%);
+  }
+  .bmw-overhead {
+    top: 22%;
+  }
+  .light-controls {
+    gap: 3px;
+    padding: 4px;
+    max-width: 100%;
+  }
+  .lbtn {
+    padding: 5px 8px;
+    font-size: 8.5px;
+    gap: 4px;
+  }
+  .lbtn.is-replay {
+    padding-left: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmw-grille-glow,
+  .bmw-drl,
+  .bmw-drl-core,
+  .bmw-iris,
+  .bmw-iris-core,
+  .bmw-bloom,
+  .bmw-beam-cone {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 0.95 !important;
+  }
+  .bmw-mist,
+  .bmw-floor {
+    opacity: 0.85 !important;
+    animation: none !important;
+  }
+}
